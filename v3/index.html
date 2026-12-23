@@ -4,13 +4,27 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
   <title>nutso</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/rxjs/7.3.0/rxjs.umd.min.js" integrity="sha512-y3JTS47nnpKORJX8Jn1Rlm+QgRIIZHtu3hWxal0e81avPrqUH48yk+aCi+gprT0RMAcpYa0WCkapxe+bpBHD6g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <link rel="stylesheet" href="../super-style.css" />
+  <style>
+    #app { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
+    #app-body { overflow: hidden; }
+    #demo { flex: 1; min-height: 0; position: relative; z-index: 0; border: none; }
+    #app-header-top { align-items: center; }
+    #playback { padding: 6px 12px; color: inherit; background: #31343e; border: 0; border-radius: 6px; cursor: pointer; }
+    #modeOptions .option-group-column { display: grid; gap: 4px; }
+    #modeOptions .option-group { flex: 1; padding: 5px; border-radius: 12px; background: #2c2d35; }
+    #modeOptions .group-label { font: 600 14px sans-serif; color: #ccc; margin-bottom: 3px; }
+    #modeOptions .group-actions { display: grid; grid-template-columns: repeat(2, 1fr); }
+    #modeOptions.hide { display: none; }
+    #shape-container.fade-in .basic-circle { animation: emerge 150ms ease-out; }
+    @keyframes emerge { from { opacity: 0; } to { opacity: 0.7; } }
+    @media (max-width: 480px) {
+      #modeOptions { gap: 3px; }
+      #modeOptions .option-group { padding: 4px; }
+      #modeOptions .app-button { font-size: clamp(11px, 3.45vw, 15px) !important; min-height: 28px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -19,6 +33,7 @@
       
       <div id="app-header-top">
         <div id="app-header-top-left">
+          <button type="button" id="playback">Pause</button>
           <div id="last-point"></div>
 
         </div>
@@ -33,7 +48,7 @@
       <div id="app-header-bottom"></div>
     </header>
     <section id="app-body">
-      <svg id="demo" width="100%" height="100%" viewBox="-100 0 600 600" preserveAspectRatio="xMidYMid meet">
+      <svg id="demo" aria-label="Tap to steer the circles. Drag to pan and pinch or scroll to zoom." width="100%" height="100%" viewBox="-100 0 600 600" preserveAspectRatio="xMidYMid meet">
         <defs id="templates">
           <circle data-template="basic-circle" class="basic-circle" r="12" opacity="0.7" />
           <rect data-template="basic-rect" class="basic-rect" width="24" height="24" />
@@ -45,7 +60,7 @@
           
         </defs>
         
-        <g id=viewport transform="translate(109.3,156.4) scale(0.62)" _transform="scale(1) translate(-50,-50)">
+        <g id="viewport">
           <!-- <g id=viewport transform="matrix(0.2599706368108156 0 0 0.2599706368108156 164.21184944345273 87.31026708264696)"> -->
           
           <g id="shape-container"></g>
@@ -68,8 +83,8 @@
             <div class="group-label">Shapes</div>
             <div class="group-actions">
               <input type="button" class="app-button active" value="circs" data-mode="shape" data-shape="circle" />
-              <input type="button" class="app-button active" value="rects" data-mode="shape" data-shape="rect" />
-              <input type="button" class="app-button active" value="pline" data-mode="shape" data-shape="polyline" />
+              <input type="button" class="app-button" value="rects" data-mode="shape" data-shape="rect" />
+              <input type="button" class="app-button" value="pline" data-mode="shape" data-shape="polyline" />
             </div>
           </div>
           <div class="option-group" data-group-name="shapes">
@@ -78,7 +93,7 @@
               <input type="button" class="app-button active" value="grad" data-mode="gradient" />
               <input type="button" class="app-button active" value="filter" data-mode="filter" />
               <input type="button" class="app-button active" value="transition" data-mode="transition" />
-              <input type="button" class="app-button active" value="follow" data-mode="follow" />
+              <input type="button" class="app-button" value="follow" data-mode="follow" />
 
             </div>
           </div>
